@@ -1,44 +1,77 @@
-export type StatusEvento = 'AGENDADO' | 'EM_ANDAMENTO' | 'CONCLUIDO' | 'CANCELADO' | 'PLANEJADO' | 'ATIVO';
+export type StatusEvento =
+  | 'PLANEJADO'
+  | 'CONFIRMADO'
+  | 'EM_ANDAMENTO'
+  | 'CONCLUIDO'
+  | 'CANCELADO';
+
+export type StatusInscricao = 'ATIVA' | 'PENDENTE' | 'CANCELADA';
+
+export type NivelAcesso = 'ADMIN' | 'USER';
+
+export interface ApiKeySession {
+  id?: number;
+  proprietario: string;
+  chave: string;
+  nivelAcesso: NivelAcesso | string;
+  ativa?: boolean;
+  criadaEm?: string;
+}
+
+export interface IdRef {
+  id: number;
+}
 
 export interface Local {
-  id?: number;
-  nome?: string;
-  endereco?: string;
-  cidade?: string;
+  id: number;
+  nome: string;
+  endereco: string;
+  cidade: string;
 }
 
 export interface Palestrante {
-  id?: number;
-  nome?: string;
-  especialidade?: string;
-  curriculo?: string;
-  email?: string;
+  id: number;
+  nome: string;
+  email: string;
+  especialidade?: string | null;
 }
 
 export interface Participante {
-  id?: number;
-  nome?: string;
-  email?: string;
-  telefone?: string;
+  id: number;
+  nome: string;
+  email: string;
+  telefone?: string | null;
 }
 
 export interface Evento {
-  id?: number;
-  titulo?: string; // Caso sua API use 'titulo'
-  nome?: string;   // Caso sua API use 'nome'
-  descricao?: string;
-  data?: string;
-  dataEvento?: string;
-  status?: StatusEvento;
-  local?: Local;
-  palestrante?: Palestrante;
+  id: number;
+  apiVersion?: string;
+  titulo: string;
+  data: string;
+  status: StatusEvento;
+  local?: Local | null;
   palestrantes?: Palestrante[];
+  totalPalestrantes?: number;
+  totalInscricoes?: number;
+  resumo?: string;
 }
 
 export interface Inscricao {
-  id?: number;
-  evento?: Evento;
-  participante?: Participante;
-  dataInscricao?: string;
-  status?: string;
+  id: number;
+  dataInscricao: string;
+  status: StatusInscricao | string;
+  evento?: Evento | null;
+  participante?: Participante | null;
+}
+
+export interface PageInfo {
+  number: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface PagedResult<T> {
+  items: T[];
+  page: PageInfo;
 }
